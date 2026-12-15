@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Formulario Flask</title>
+</head>
+<body>
+    <h1>Interacción con el Usuario</h1>
+    {% if mensaje %}
+        <h2 style="color: green;">{{ mensaje }}</h2>
+    {% else %}
+        <h2>Ingresa tu nombre para un saludo dinámico:</h2>
+    {% endif %}
+    <form method="POST">
+        <label for="input_nombre">Tu Nombre:</label>
+        <input type="text" id="input_nombre" name="nombre_usuario" required>
+
+        <button type="submit">Enviar Saludo</button>
+    </form>
+    <hr>
+
+    <h2>Información del Servidor</h2>
+    <p>Fecha y hora actual: <b>{{ fecha }}</b></p>
+
+    <footer>
+        <p>Generado por Flask y Jinja.</p>
+    </footer>
+</body>
+</html>
