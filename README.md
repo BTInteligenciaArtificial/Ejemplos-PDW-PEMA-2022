@@ -4,13 +4,14 @@ Proyecto de ejemplo con Flask que incluye rutas básicas, renderizado de plantil
 
 ## Estructura del proyecto
 
-- `app.py` — Aplicación principal de Flask.
-- `templates/` — Plantillas HTML (`Index.html`, `formularios.html`, `variables.html`).
-- `static/` — Hojas de estilo CSS (`styles.css`).
+- `E1 PDW/app.py` — Aplicación principal de Flask.
+- `E1 PDW/templates/` — Plantillas HTML (`Index.html`, `formularios.html`, `variables.html`).
+- `E1 PDW/static/` — Hojas de estilo CSS (`styles.css`).
 
 ## Ejecución
 
 ```bash
+cd "E1 PDW"
 pip install flask
 flask --app app run
 ```
