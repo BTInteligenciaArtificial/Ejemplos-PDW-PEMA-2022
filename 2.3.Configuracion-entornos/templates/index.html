@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuraciones de Entorno</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+    <section class="cards-container">
+        {% for record in data %}
+        <div class="card">
+            <p class="name">{{record[1]}}</p>
+            <p class="email">{{record[2]}}</p>
+            <p class="password">{{record[3]}}</p>
+        </div>
+        {% endfor %}
+    </section>
+</body>
+</html>

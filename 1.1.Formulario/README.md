@@ -83,3 +83,18 @@ Aplicación web de ejemplo desarrollada con **Flask** que ilustra el manejo de r
    - Formulario interactivo: `http://127.0.0.1:5000/formularios`
 
 > **Nota de compatibilidad (macOS / Linux):** en `app.py` la ruta `/` solicita `"index.html"` en minúsculas mientras que el archivo en `templates/` se llama `Index.html`. En Windows funciona sin cambios, pero en sistemas sensibles a mayúsculas y minúsculas conviene renombrar `Index.html` a `index.html` o ajustar el nombre en `app.py`.
+
+---
+
+## Propuestas de práctica (retos sugeridos)
+
+Para reforzar lo aprendido en esta práctica, intenta implementar los siguientes cambios por tu cuenta:
+
+1. **Activar la plantilla `variables.html`:** crea una nueva ruta `/variables` en `app.py` que envíe dinámicamente el nombre del estudiante, la versión actual de Python del entorno y la fecha del servidor para renderizar dicha vista.
+2. **Ampliar el formulario de saludo:** agrega un campo adicional en `formularios.html` (por ejemplo, correo electrónico o edad), valida en el servidor que no llegue vacío y muestra ambos datos en el mensaje de respuesta.
+3. **Menú de navegación entre vistas:** incorpora enlaces sencillos en las plantillas para moverse entre `/`, `/formularios` y `/variables` sin necesidad de escribir las rutas manualmente en la barra del navegador.
+4. **Mejoras visuales y compatibilidad:** unifica el nombre de `Index.html` a minúsculas para que funcione igual en Windows, macOS y Linux, y añade estilos en `static/styles.css` para diferenciar visualmente los mensajes de éxito y de advertencia.
+
+---
+
+> [← Volver al índice del repositorio](../README.md)

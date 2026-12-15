@@ -1,9 +1,10 @@
 # Ejemplos PDW — PEMA 2022
 
-> Colección de proyectos prácticos de **Programación y Desarrollo Web (PDW)** enfocados en la construcción de aplicaciones web con **Python y Flask**, desde los fundamentos de rutas, plantillas y formularios hasta la integración de modelos de **Machine Learning**.
+> Colección de proyectos prácticos de **Patrones de Diseño Web (PDW)** enfocados en la construcción de aplicaciones web con **Python y Flask**, desde los fundamentos de rutas, plantillas y formularios, pasando por arquitectura modular, bases de datos PostgreSQL y autenticación, hasta la integración de modelos de **Machine Learning**.
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-Web%20Framework-000000?style=flat-square&logo=flask&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-Machine%20Learning-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5%20%2F%20CSS3-Frontend-E34F26?style=flat-square&logo=html5&logoColor=white)
 
@@ -13,20 +14,26 @@
 
 Este repositorio reúne los ejercicios y proyectos de ejemplo desarrollados para la asignatura de **Programación y Desarrollo Web** (PEMA 2022) del **Bachillerato Tecnológico en Inteligencia Artificial**.
 
-Cada carpeta corresponde a una práctica independiente y autocontenida, organizada de forma progresiva:
+Cada carpeta corresponde a una práctica independiente y autocontenida —con su propia documentación de arquitectura, estructura de archivos, guía de ejecución y **propuestas de práctica (retos sugeridos)**— organizada de forma progresiva por etapa:
 
-1. **Fundamentos web con Flask**: definición de rutas, motor de plantillas Jinja2, recursos estáticos y manejo de formularios HTTP (`GET` y `POST`).
-2. **Aplicaciones web con Inteligencia Artificial**: despliegue de modelos entrenados con `scikit-learn` y serializados con `pickle` detrás de interfaces web interactivas.
+1. **Etapa 1 — Fundamentos web con Flask (`1.x`):** definición de rutas, motor de plantillas Jinja2, recursos estáticos y manejo de formularios HTTP (`GET` y `POST`).
+2. **Etapa 2 — Arquitectura web, bases de datos y autenticación (`2.x`):** persistencia en PostgreSQL (`psycopg2`), modularización con Blueprints, gestión de entornos con `.env` y `Config`, patrón Application Factory (`create_app`) y control de sesiones con `Flask-Login`.
+3. **Etapa 4 — Aplicaciones web con Inteligencia Artificial (`4.x`):** despliegue de modelos entrenados con `scikit-learn` y serializados con `pickle` detrás de interfaces web interactivas.
 
 ---
 
 ## Catálogo de proyectos
 
-| Proyecto | Enfoque | Tecnologías | Descripción |
-| :--- | :--- | :--- | :--- |
-| [1.1.Formulario](./1.1.Formulario/README.md) | Fundamentos de Flask | Python, Flask, Jinja2, HTML, CSS | Rutas básicas, renderizado de plantillas, estilos estáticos y procesamiento de formularios `GET`/`POST`. |
-| [4.1.Clasificador-iris-AS](./4.1.Clasificador-iris-AS/README.md) | Aprendizaje Supervisado | Python, Flask, scikit-learn, NumPy, Pickle | Aplicación web que clasifica flores Iris (Setosa, Versicolor o Virginica) mediante un modelo Random Forest. |
-| [4.2.Clasificador-iris-ANS](./4.2.Clasificador-iris-ANS/README.md) | Aprendizaje No Supervisado | Python, Flask, scikit-learn, NumPy, Pickle | Espacio del clasificador de Iris orientado a técnicas de aprendizaje no supervisado (basado en la plantilla de Flask + ML). |
+| Etapa | Proyecto | Enfoque | Tecnologías | Descripción | Retos prácticos |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Etapa 1 | [1.1.Formulario](./1.1.Formulario/README.md) | Fundamentos de Flask | Python, Flask, Jinja2, HTML, CSS | Rutas básicas, renderizado de plantillas, estilos estáticos y procesamiento de formularios `GET`/`POST`. | [Ver propuestas](./1.1.Formulario/README.md#propuestas-de-pr%C3%A1ctica-retos-sugeridos) |
+| Etapa 2 | [2.1.Pagina-base-de-datos](./2.1.Pagina-base-de-datos/README.md) | CRUD con PostgreSQL | Python, Flask, PostgreSQL, `psycopg2`, Jinja2 | Conexión a PostgreSQL y operaciones CRUD (`Create`, `Read`, `Update`, `Delete`) sobre la tabla `usuarios`. | [Ver propuestas](./2.1.Pagina-base-de-datos/README.md#propuestas-de-pr%C3%A1ctica-retos-sugeridos) |
+| Etapa 2 | [2.2.Blueprints](./2.2.Blueprints/README.md) | Modularización de rutas | Python, Flask, Blueprints, Jinja2 | División de la aplicación en módulos independientes (`users` y `products`) con prefijos de URL y plantillas dedicadas. | [Ver propuestas](./2.2.Blueprints/README.md#propuestas-de-pr%C3%A1ctica-retos-sugeridos) |
+| Etapa 2 | [2.3.Configuracion-entornos](./2.3.Configuracion-entornos/README.md) | Variables de entorno | Python, Flask, `python-dotenv`, PostgreSQL, CSS | Desacoplamiento de credenciales en `.env`, clase `Config` y acceso mediante `current_app.config`. | [Ver propuestas](./2.3.Configuracion-entornos/README.md#propuestas-de-pr%C3%A1ctica-retos-sugeridos) |
+| Etapa 2 | [2.4.Application-factory](./2.4.Application-factory/README.md) | Application Factory | Python, Flask, Blueprints, `python-dotenv` | Patrón `create_app(Config)` dentro del paquete `app/` combinando configuración de entorno y blueprints. | [Ver propuestas](./2.4.Application-factory/README.md#propuestas-de-pr%C3%A1ctica-retos-sugeridos) |
+| Etapa 2 | [2.5.Autenticacion](./2.5.Autenticacion/README.md) | Autenticación y sesiones | Python, Flask, `Flask-Login`, Werkzeug, PostgreSQL | Registro con contraseñas hasheadas, login/logout, conexión en `flask.g` y rutas protegidas con `@login_required`. | [Ver propuestas](./2.5.Autenticacion/README.md#propuestas-de-pr%C3%A1ctica-retos-sugeridos) |
+| Etapa 4 | [4.1.Clasificador-iris-AS](./4.1.Clasificador-iris-AS/README.md) | Aprendizaje Supervisado | Python, Flask, scikit-learn, NumPy, Pickle | Aplicación web que clasifica flores Iris (Setosa, Versicolor o Virginica) mediante un modelo Random Forest. | [Ver propuestas](./4.1.Clasificador-iris-AS/README.md#propuestas-de-pr%C3%A1ctica-retos-sugeridos) |
+| Etapa 4 | [4.2.Clasificador-iris-ANS](./4.2.Clasificador-iris-ANS/README.md) | Aprendizaje No Supervisado | Python, Flask, scikit-learn, NumPy, Pickle | Espacio del clasificador de Iris orientado a técnicas de aprendizaje no supervisado (basado en la plantilla de Flask + ML). | [Ver propuestas](./4.2.Clasificador-iris-ANS/README.md#propuestas-de-pr%C3%A1ctica-retos-sugeridos) |
 
 ---
 
@@ -35,8 +42,14 @@ Cada carpeta corresponde a una práctica independiente y autocontenida, organiza
 ```text
 Ejemplos-PDW-PEMA-2022/
 ├── 1.1.Formulario/               # Práctica 1.1: rutas, plantillas y formularios en Flask
+├── 2.1.Pagina-base-de-datos/     # Práctica 2.1: CRUD en Flask con PostgreSQL (psycopg2)
+├── 2.2.Blueprints/               # Práctica 2.2: modularización de rutas con Blueprints
+├── 2.3.Configuracion-entornos/   # Práctica 2.3: configuración de entornos con .env y Config
+├── 2.4.Application-factory/      # Práctica 2.4: patrón Application Factory (create_app)
+├── 2.5.Autenticacion/            # Práctica 2.5: autenticación, sesiones y rutas protegidas
 ├── 4.1.Clasificador-iris-AS/     # Práctica 4.1: clasificador Iris (Aprendizaje Supervisado)
 ├── 4.2.Clasificador-iris-ANS/    # Práctica 4.2: clasificador Iris (Aprendizaje No Supervisado)
+├── .gitignore                    # Reglas de exclusión para entornos virtuales, caché y .env
 └── README.md                     # Documentación general del repositorio
 ```
 
@@ -49,6 +62,7 @@ Para ejecutar cualquiera de los proyectos incluidos se recomienda contar con:
 - **Python 3.11 o superior** (algunos proyectos de Machine Learning han sido probados hasta Python 3.14).
 - **pip** para la instalación de dependencias.
 - **Entornos virtuales (`venv`)** para aislar las dependencias de cada práctica.
+- **PostgreSQL** instalado y en ejecución para las prácticas de base de datos (`2.1`, `2.3` y `2.5`).
 
 ---
 
@@ -61,16 +75,16 @@ Para ejecutar cualquiera de los proyectos incluidos se recomienda contar con:
    cd Ejemplos-PDW-PEMA-2022
    ```
 
-2. Ingresa a la carpeta del proyecto que desees ejecutar (por ejemplo, `1.1.Formulario`):
+2. Ingresa a la carpeta del proyecto que desees ejecutar (por ejemplo, `2.5.Autenticacion`):
 
    ```bash
-   cd 1.1.Formulario
+   cd 2.5.Autenticacion
    ```
 
-3. Consulta el archivo `README.md` dentro de cada carpeta para revisar su estructura específica, dependencias y comandos de ejecución.
+3. Consulta el archivo `README.md` dentro de cada carpeta para revisar su arquitectura, estructura de archivos, dependencias y comandos de ejecución.
 
 ---
 
 ## Créditos
 
-Repositorio mantenido por **BTInteligenciaArtificial** como material de apoyo para **Programación y Desarrollo Web (PEMA 2022)**.
+Repositorio mantenido por **BTInteligenciaArtificial** como material de apoyo para **Patrones de Diseño Web (PEMA 2022)**.

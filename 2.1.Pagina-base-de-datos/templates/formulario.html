@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operaciones CRUD</title>
+</head>
+<body>
+    <!-- Definimos el formuario inicial, usando el protocolo POST y llamando 
+     al endpoint (ruta) "/formulario" definido posteriormente en flask -->
+    <form method="post" action="/formulario">
+
+        <!-- Etiqueta <select> para elegir el tipo de consulta CRUD que usaremos 
+            NOTA: No estamos incluyendo READ por simplicidad-->
+        <select id="opciones" name="opciones">
+            <option value="create">Create</option>
+            <option value="delete">Delete</option>
+            <option value="update">Update</option>
+        </select>
+
+        <!-- Nombre del usuario a ingresar, ya sea para agregar, eliminar o actualizar -->
+        <div>
+            <label>Nombre</label>
+            <input type="text" name="nombre">
+        </div>
+
+        <!-- Email del usuario a ingresar, ya sea para agregar, eliminar o actualizar -->
+        <div>
+            <label>Email</label>
+            <input type="email" name="email">
+        </div>
+
+        <!-- Contraseña del usuario a ingresar, ya sea para agregar, eliminar o actualizar -->
+        <div>
+            <label>Password</label>
+            <input type="password" name="password">
+        </div>
+
+        <!-- Boton para enviar los datos a nuestro endpoint -->
+        <input type="submit" value="enviar">
+
+    </form>
+</body>
+</html>

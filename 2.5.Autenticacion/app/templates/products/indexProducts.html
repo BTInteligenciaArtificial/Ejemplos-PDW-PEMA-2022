@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+</head>
+<body>
+    <h2>Products</h2>
+    <style>
+        .cards {
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+        }
+        .product-container {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+    <section class="cards">
+        {% for product in datos %}
+        <div class="card">
+            <div class="product-container">
+                <h3>Product Name: </h3>
+                <p>{{product[1]}}</p>
+            </div>
+            <div class="product-container">
+                <h3>Product Price: </h3>
+                <p>{{product[2]}}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+</body>
+</html>

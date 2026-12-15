@@ -34,3 +34,18 @@ Abre http://127.0.0.1:5000
 
 > Nota: el .pkl incluido se generó con scikit-learn 1.7.2. Si usas otra versión,
 > ejecuta `python supervisado.py` para regenerarlo con la tuya.
+
+---
+
+## Propuestas de práctica (retos sugeridos)
+
+Para practicar la integración entre Flask y Machine Learning supervisado, intenta agregar lo siguiente:
+
+1. **Validación de entradas en `/predecir`:** verifica en el servidor que las cuatro medidas recibidas sean numéricas, no estén vacías y sean valores positivos válidos, respondiendo con un mensaje de error controlado si no cumplen.
+2. **Historial de predicciones en la interfaz:** guarda y muestra en pantalla las últimas clasificaciones realizadas durante la sesión actual (medidas ingresadas, especie predicha y nivel de confianza).
+3. **Botones de ejemplos rápidos:** incorpora en `templates/index.html` botones que rellenen automáticamente medidas típicas de *Setosa*, *Versicolor* y *Virginica* para probar el clasificador con un solo clic.
+4. **Ficha informativa del modelo:** muestra en la página principal una breve descripción de cada especie y la exactitud (*accuracy*) obtenida al entrenar el modelo.
+
+---
+
+> [← Volver al índice del repositorio](../README.md)

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla</title>
+</head>
+<body>
+    <!-- Declaramos la tabla con su respectiva etiqueta -->
+    <table style="border: 1px solid black;">
+        <!-- Colocamos titulares definidos de la tabla, siendo esta la primer fila -->
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+        </tr>
+
+        <!-- Iteramos dentro de cada registro capturado para generar cada fila nueva.
+          Dentro de cada fila se colocarán 3 datos distintos. -->
+        {% for dato in registros %}
+            <tr>
+                <td>{{dato[0]}}</td> <!-- ID del registro -->
+                <td>{{dato[1]}}</td> <!-- Nombre del usuario -->
+                <td>{{dato[2]}}</td> <!-- Email del usuario -->
+            </tr>
+        {% endfor %} <!-- Cerramos el bloque FOR -->
+    </table>
+</body>
+</html>
