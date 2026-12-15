@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador Iris - EIAO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Clasificador Iris</h1>
+        <p class="subtitle">Random Forest &mdash; modelo entrenado con supervisado.py</p>
+
+        <form id="formulario">
+            {% for feat in features %}
+            {% set i = loop.index0 %}
+            <div class="form-group">
+                <label for="f{{ i }}">{{ feat }} (cm)</label>
+                <input type="number" step="any" id="f{{ i }}" name="f{{ i }}" required
+                       placeholder="Ej: {{ [5.1, 3.5, 1.4, 0.2][i] }}">
+            </div>
+            {% endfor %}
+            <button type="submit">Predecir</button>
+        </form>
+
+        <div class="resultado" id="resultado">
+            <h2 id="clase"></h2>
+            {% for c in clases %}
+            <div class="prob-bar-wrapper">
+                <div class="prob-label">{{ c }}</div>
+                <div class="prob-bar">
+                    <div class="prob-fill" id="bar-{{ c }}">0%</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("formulario").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const form = new FormData(e.target);
+            const res = await fetch("/predecir", { method: "POST", body: form });
+            const data = await res.json();
+
+            document.getElementById("clase").textContent = data.clase;
+            for (const [nombre, pct] of Object.entries(data.probabilidades)) {
+                const bar = document.getElementById("bar-" + nombre);
+                bar.style.width = pct + "%";
+                bar.textContent = pct + "%";
+            }
+            document.getElementById("resultado").style.display = "block";
+        });
+    </script>
+</body>
+</html>
