@@ -12,7 +12,7 @@
 
 ## Acerca del repositorio
 
-Este repositorio reúne los ejercicios y proyectos de ejemplo desarrollados para la asignatura de **Programación y Desarrollo Web** (PEMA 2022) del **Bachillerato Tecnológico en Inteligencia Artificial**.
+Este repositorio reúne los ejercicios y proyectos de ejemplo desarrollados para la asignatura de **Patrones de Diseño Web (PDW)** (PEMA 2022) del **Bachillerato Tecnológico en Inteligencia Artificial**.
 
 Cada carpeta corresponde a una práctica independiente y autocontenida —con su propia documentación de arquitectura, estructura de archivos, guía de ejecución y **propuestas de práctica (retos sugeridos)**— organizada de forma progresiva por etapa:
 
@@ -62,7 +62,8 @@ Para ejecutar cualquiera de los proyectos incluidos se recomienda contar con:
 - **Python 3.11 o superior** (algunos proyectos de Machine Learning han sido probados hasta Python 3.14).
 - **pip** para la instalación de dependencias.
 - **Entornos virtuales (`venv`)** para aislar las dependencias de cada práctica.
-- **PostgreSQL** instalado y en ejecución para las prácticas de base de datos (`2.1`, `2.3` y `2.5`).
+- **PostgreSQL** instalado y en ejecución para las prácticas de base de datos (`2.1`, `2.3` y `2.5`), ejecutando el archivo `schema.sql` correspondiente.
+- **Archivo `.env` local** para las prácticas que utilizan variables de entorno (`2.3`, `2.4` y `2.5`), ya que `.env` está excluido del control de versiones en `.gitignore`.
 
 ---
 
