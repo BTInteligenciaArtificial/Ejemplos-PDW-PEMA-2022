@@ -1,11 +1,13 @@
 # Ejemplos PDW — PEMA 2022
 
-> Colección de proyectos prácticos de **Patrones de Diseño Web (PDW)** enfocados en la construcción de aplicaciones web con **Python y Flask**, desde los fundamentos de rutas, plantillas y formularios, pasando por arquitectura modular, bases de datos PostgreSQL y autenticación, hasta la integración de modelos de **Machine Learning**.
+> Colección de proyectos prácticos de **Patrones de Diseño Web (PDW)** enfocados en la construcción de aplicaciones web con **Python y Flask**, desde los fundamentos de rutas, plantillas y formularios, pasando por arquitectura modular, bases de datos PostgreSQL y autenticación, hasta la integración de modelos de **Machine Learning** y **Visión por Computadora**.
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-Web%20Framework-000000?style=flat-square&logo=flask&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-Machine%20Learning-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![YOLOv8](https://img.shields.io/badge/Ultralytics-YOLOv8--Pose-111F68?style=flat-square&logo=yolo&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5%20%2F%20CSS3-Frontend-E34F26?style=flat-square&logo=html5&logoColor=white)
 
 ---
@@ -18,7 +20,7 @@ Cada carpeta corresponde a una práctica independiente y autocontenida —con su
 
 1. **Etapa 1 — Fundamentos web con Flask (`1.x`):** definición de rutas, motor de plantillas Jinja2, recursos estáticos y manejo de formularios HTTP (`GET` y `POST`).
 2. **Etapa 2 — Arquitectura web, bases de datos y autenticación (`2.x`):** persistencia en PostgreSQL (`psycopg2`), modularización con Blueprints, gestión de entornos con `.env` y `Config`, patrón Application Factory (`create_app`) y control de sesiones con `Flask-Login`.
-3. **Etapa 4 — Aplicaciones web con Inteligencia Artificial (`4.x`):** despliegue de modelos entrenados con `scikit-learn` y serializados con `pickle` detrás de interfaces web interactivas.
+3. **Etapa 4 — Aplicaciones web con Inteligencia Artificial (`4.x`):** despliegue de modelos de clasificación con `scikit-learn` y `pickle`, así como visión por computadora en tiempo real con **YOLOv8-Pose** y **OpenCV** detrás de interfaces web interactivas.
 
 ---
 
@@ -34,6 +36,7 @@ Cada carpeta corresponde a una práctica independiente y autocontenida —con su
 | Etapa 2 | [2.5.Autenticacion](./2.5.Autenticacion/README.md) | Autenticación y sesiones | Python, Flask, `Flask-Login`, Werkzeug, PostgreSQL | Registro con contraseñas hasheadas, login/logout, conexión en `flask.g` y rutas protegidas con `@login_required`. | [Ver propuestas](./2.5.Autenticacion/README.md#propuestas-de-pr%C3%A1ctica-retos-sugeridos) |
 | Etapa 4 | [4.1.Clasificador-iris-AS](./4.1.Clasificador-iris-AS/README.md) | Aprendizaje Supervisado | Python, Flask, scikit-learn, NumPy, Pickle | Aplicación web que clasifica flores Iris (Setosa, Versicolor o Virginica) mediante un modelo Random Forest. | [Ver propuestas](./4.1.Clasificador-iris-AS/README.md#propuestas-de-pr%C3%A1ctica-retos-sugeridos) |
 | Etapa 4 | [4.2.Clasificador-iris-ANS](./4.2.Clasificador-iris-ANS/README.md) | Aprendizaje No Supervisado | Python, Flask, scikit-learn, NumPy, Pickle | Espacio del clasificador de Iris orientado a técnicas de aprendizaje no supervisado (basado en la plantilla de Flask + ML). | [Ver propuestas](./4.2.Clasificador-iris-ANS/README.md#propuestas-de-pr%C3%A1ctica-retos-sugeridos) |
+| Etapa 4 | [4.3.Detector-poses-yolo](./4.3.Detector-poses-yolo/README.md) | Visión por Computadora | Python, Flask, Ultralytics (`YOLOv8-Pose`), OpenCV | Detección de 17 puntos clave (*keypoints*) del cuerpo humano en tiempo real desde la webcam con transmisión de video en Flask. | [Ver experimento](./4.3.Detector-poses-yolo/README.md#para-experimentar-coordenadas-de-los-keypoints-manual-p%C3%A1g-139) |
 
 ---
 
@@ -49,6 +52,7 @@ Ejemplos-PDW-PEMA-2022/
 ├── 2.5.Autenticacion/            # Práctica 2.5: autenticación, sesiones y rutas protegidas
 ├── 4.1.Clasificador-iris-AS/     # Práctica 4.1: clasificador Iris (Aprendizaje Supervisado)
 ├── 4.2.Clasificador-iris-ANS/    # Práctica 4.2: clasificador Iris (Aprendizaje No Supervisado)
+├── 4.3.Detector-poses-yolo/      # Práctica 4.3: detector de poses en tiempo real (YOLOv8-Pose + OpenCV)
 ├── .gitignore                    # Reglas de exclusión para entornos virtuales, caché y .env
 └── README.md                     # Documentación general del repositorio
 ```
@@ -64,6 +68,7 @@ Para ejecutar cualquiera de los proyectos incluidos se recomienda contar con:
 - **Entornos virtuales (`venv`)** para aislar las dependencias de cada práctica.
 - **PostgreSQL** instalado y en ejecución para las prácticas de base de datos (`2.1`, `2.3` y `2.5`), ejecutando el archivo `schema.sql` correspondiente.
 - **Archivo `.env` local** para las prácticas que utilizan variables de entorno (`2.3`, `2.4` y `2.5`), ya que `.env` está excluido del control de versiones en `.gitignore`.
+- **Cámara web (webcam)** disponible en el equipo local para la práctica de detección de poses en tiempo real (`4.3`).
 
 ---
 
