@@ -12,7 +12,7 @@
 
 ## Acerca del repositorio
 
-Este repositorio reúne los ejercicios y proyectos de ejemplo desarrollados para la asignatura de **Patrones de Diseño Web (PDW)** (PEMA 2022) del **Bachillerato Tecnológico en Inteligencia Artificial** de la *Escuela Industrial y Preparatoria Técnica Álvaro Obregón (EIAO)*.
+Este repositorio reúne los ejercicios y proyectos de ejemplo desarrollados para la asignatura de **Patrones de Diseño Web (PDW)** (PEMA 2022) del **Bachillerato Tecnológico en Inteligencia Artificial** de la **Escuela Industrial y Preparatoria Técnica Álvaro Obregón (EIAO)**.
 
 Cada carpeta corresponde a una práctica independiente y autocontenida —con su propia documentación de arquitectura, estructura de archivos, guía de ejecución y **propuestas de práctica (retos sugeridos)**— organizada de forma progresiva por etapa:
 
